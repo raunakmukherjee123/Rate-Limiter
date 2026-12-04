@@ -13,7 +13,7 @@ public class RateLimiterTest {
 
     }
 
-    // Test 1: Sequential requests
+
     static void testSequentialRequests() throws InterruptedException {
 
         System.out.println("Sequential Test");
@@ -31,7 +31,6 @@ public class RateLimiterTest {
     }
 
 
-    // Test 2: Concurrent requests
     static void testConcurrentRequests() throws InterruptedException {
 
         System.out.println("\nConcurrent Test");
@@ -83,7 +82,7 @@ public class RateLimiterTest {
                             if (before == after) {
 
                                 windowCounts.computeIfAbsent(before,
-                                                k -> new AtomicInteger(0))
+                                                k-> new AtomicInteger(0))
                                         .incrementAndGet();
                             }
 
@@ -99,7 +98,7 @@ public class RateLimiterTest {
             });
         }
 
-        // Wait until all worker threads are ready
+        // wait until all worker threads are ready
         ready.await();
 
         // Release all workers together
@@ -112,21 +111,17 @@ public class RateLimiterTest {
         System.out.println("Allowed: " + allowed.get());
         System.out.println("Rejected: " + rejected.get());
 
-        // Verify that no observed window exceeded the limit
+        // To verify that no observed window exceeded the limit
         for (Map.Entry<Long, AtomicInteger> entry :
                 windowCounts.entrySet()) {
 
             int count = entry.getValue().get();
 
-            System.out.println(
-                    "Window: " + entry.getKey() +
-                            " | Allowed: " + count
+            System.out.println("Window: " + entry.getKey() + " | Allowed: " + count
             );
 
             if (count > limit) {
-                throw new AssertionError(
-                        "Rate limit exceeded!"
-                );
+                throw new AssertionError("Rate limit exceeded!");
             }
         }
 

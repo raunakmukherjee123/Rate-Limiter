@@ -4,7 +4,6 @@ package org.example;
 public class RateLimiter {
 
     private final int limit;
-
     private long currentWindow;
     private int requestCount;
 
@@ -22,13 +21,10 @@ public class RateLimiter {
 
     public synchronized boolean allowRequest() {
 
-        // Get the current one-second window
+        // The current one-second window
         long now = System.nanoTime() / 1000000000L;
 
-        System.out.println("Now time is "+now);
-        System.out.println("Current time is "+currentWindow);
-
-        // Reset counter when a new window begins
+        // We reset the counter when a new window begins
         if (now != currentWindow) {
             currentWindow = now;
             requestCount = 0;
