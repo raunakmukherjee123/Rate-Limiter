@@ -31,7 +31,7 @@ This prevents race conditions and ensures that concurrent requests cannot exceed
 
 ## Testing
 
-The `RateLimiterTest` class contains two test scenarios:
+The "RateLimiterTest" class contains two test scenarios:
 
 1. **Sequential Testing**
 
@@ -41,7 +41,7 @@ The `RateLimiterTest` class contains two test scenarios:
 
 2. **Concurrent Testing**
 
-   - Uses an `ExecutorService` with 50 worker threads.
-   - Uses `CountDownLatch` to start multiple threads simultaneously.
+   - Uses an "ExecutorService" with 50 worker threads.
+   - Uses "CountDownLatch" to start multiple threads simultaneously.
    - Verifies that the number of successful requests does not exceed the configured limit in an observed time window.
 
