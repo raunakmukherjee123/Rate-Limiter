@@ -20,20 +20,20 @@ public class RateLimiterTest {
 
         RateLimiter limiter = new RateLimiter(2);
 
-        System.out.println(limiter.allowRequest()); // true
-        System.out.println(limiter.allowRequest()); // true
-        System.out.println(limiter.allowRequest()); // false
+        System.out.println(limiter.allowRequest());
+        System.out.println(limiter.allowRequest());
+        System.out.println(limiter.allowRequest());
 
         // Wait for the next fixed window
         Thread.sleep(1100);
 
-        System.out.println(limiter.allowRequest()); // true
+        System.out.println(limiter.allowRequest());
     }
 
 
     static void testConcurrentRequests() throws InterruptedException {
 
-        System.out.println("\nConcurrent Test");
+        System.out.println("Concurrent Test");
 
         int limit = 10;
         int totalThreads = 50;
@@ -41,21 +41,17 @@ public class RateLimiterTest {
 
         RateLimiter limiter = new RateLimiter(limit);
 
-        ExecutorService executor =
-                Executors.newFixedThreadPool(totalThreads);
+        ExecutorService executor = Executors.newFixedThreadPool(totalThreads);
 
-        CountDownLatch ready =
-                new CountDownLatch(totalThreads);
+        CountDownLatch ready = new CountDownLatch(totalThreads);
 
-        CountDownLatch start =
-                new CountDownLatch(1);
+        CountDownLatch start = new CountDownLatch(1);
 
         AtomicInteger allowed = new AtomicInteger(0);
         AtomicInteger rejected = new AtomicInteger(0);
 
         // Count successful requests in each fixed window
-        Map<Long, AtomicInteger> windowCounts =
-                new ConcurrentHashMap<>();
+        Map<Long, AtomicInteger> windowCounts = new ConcurrentHashMap<>();
 
         for (int i = 0; i < totalThreads; i++) {
 
@@ -68,11 +64,11 @@ public class RateLimiterTest {
 
                     for (int j = 0; j < requestsPerThread; j++) {
 
-                        long before = System.nanoTime() / 1_000_000_000L;
+                        long before = System.nanoTime() / 1000000000L;
 
                         boolean result = limiter.allowRequest();
 
-                        long after = System.nanoTime() / 1_000_000_000L;
+                        long after = System.nanoTime() / 1000000000L;
 
                         if (result) {
                             allowed.incrementAndGet();
@@ -112,13 +108,11 @@ public class RateLimiterTest {
         System.out.println("Rejected: " + rejected.get());
 
         // To verify that no observed window exceeded the limit
-        for (Map.Entry<Long, AtomicInteger> entry :
-                windowCounts.entrySet()) {
+        for (Map.Entry<Long, AtomicInteger> entry : windowCounts.entrySet()) {
 
             int count = entry.getValue().get();
 
-            System.out.println("Window: " + entry.getKey() + " | Allowed: " + count
-            );
+            System.out.println("Window: " + entry.getKey() + " | Allowed: " + count);
 
             if (count > limit) {
                 throw new AssertionError("Rate limit exceeded!");
