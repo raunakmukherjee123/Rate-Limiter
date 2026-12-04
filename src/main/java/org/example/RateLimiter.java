@@ -3,18 +3,18 @@ package org.example;
 
 public class RateLimiter {
 
-    private final int limit;
+    private final int rateLimit;
     private long currentWindow;
     private int requestCount;
 
-    public RateLimiter(int limit)
+    public RateLimiter(int rateLimit)
     {
-        if (limit <= 0)
+        if (rateLimit <= 0)
         {
-            throw new IllegalArgumentException("Limit must be greater than zero");
+            throw new IllegalArgumentException("Rate Limit must be greater than zero");
         }
 
-        this.limit = limit;
+        this.rateLimit = rateLimit;
         this.currentWindow = Long.MIN_VALUE;
         this.requestCount = 0;
     }
@@ -31,11 +31,10 @@ public class RateLimiter {
         }
 
         // Reject if the limit has been reached
-        if (requestCount >= limit) {
+        if (requestCount >= rateLimit) {
             return false;
         }
 
-        // Allow request and increment counter
         requestCount++;
 
         return true;

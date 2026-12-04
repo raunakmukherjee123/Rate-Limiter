@@ -73,8 +73,7 @@ public class RateLimiterTest {
                         if (result) {
                             allowed.incrementAndGet();
 
-                            // Count only calls entirely within
-                            // one observed time window
+                            // Count only calls entirely within one observed time window
                             if (before == after) {
 
                                 windowCounts.computeIfAbsent(before,
